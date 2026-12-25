@@ -342,12 +342,14 @@ function drawRim(index = month) {
     c.translate(film.width / 2, film.height / 2);
     c.scale(film.width / 1000, film.height / 1000);
     c.globalAlpha = Number($('rimOpacity').value) / 100;
+    const sealFont = '700 30px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
+    const monthFont = '600 29px Good,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
     for (let i = 0; i < 12; i++) {
         const ink = i === index ? color[sr(i)] : rimInk;
         if (i % 3)
-            txt(c, num(i), 0, -264, '600 23.8px Good,Arial,sans-serif', ink);
+            txt(c, (i + 1) + '月', 0, -264, monthFont, ink, 'center', 84);
         else
-            arcType(c, eng[i / 3].slice(0, 3).toUpperCase(), 264, 0, 'bold 29px Good,Arial,sans-serif', 2, ink);
+            txt(c, zh[i / 3] + '季', 0, -264, sealFont, color[sr(i)], 'center', 84);
         c.rotate(step);
     }
     c.restore();
@@ -1922,7 +1924,7 @@ function paintGuide() {
         c.stroke(p);
     const card = $('guideCard'), rect = shapes[0];
     const top = guideIndex === 3 ? rect.bottom + 24 : rect.top - card.offsetHeight - 24;
-    card.style.top = Math.max(6, top) + 'px';
+    card.style.top = Math.max(6, Math.min(top, height - card.offsetHeight - 6)) + 'px';
 }
 function startGuide(force = false) {
     if (!force && guideSeen)

@@ -436,7 +436,11 @@ html,body{-webkit-touch-callout:none}
 #options button,#cupTrack button{min-width:0}
 #output .row #saveMedia,#output .row #send{min-height:42px}
 #output:not(.can-export) .row{display:none}
-#guide .guideExamples img{width:110px;max-width:43%;height:auto;object-fit:contain}
+#guide .guideExamples figure{flex:none;min-width:0;text-align:center}
+#guide .guideExamples img{display:block;height:211px;width:100%;max-width:none;object-fit:contain;margin:0 auto}
+#guide .guideExamples figure:first-child{width:126.6px}
+#guide .guideExamples figure:last-child{width:158.25px}
+#guide .guideExamples figcaption{display:block;text-align:center;white-space:nowrap}
 #guideCard{max-height:90%;overflow:auto;-webkit-overflow-scrolling:touch}
 #strip canvas{height:auto}
 #edgeScene{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;overflow:hidden;pointer-events:none;--sceneBase:#c5ddbc;background:var(--sceneBase)}
